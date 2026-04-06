@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrialization – TOEFL Practice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --deep:        #1a2e1a;
+    --mid:         #2d5a27;
+    --accent:      #4a8c3f;
+    --sand:        #f6f4ee;
+    --text-main:   #1c2b1a;
+    --text-muted:  #4a5e48;
+    --correct:     #1b6b3a;
+    --wrong:       #8b1a1a;
+    --correct-bg:  #e6f4ea;
+    --wrong-bg:    #fdecea;
+    --warn-bg:     #fff8e1;
+    --warn:        #7a5a00;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    background-image:
+      radial-gradient(ellipse at 10% 0%, #2d5a27 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 100%, #111d11 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    color: var(--text-main);
+  }
+
+  header {
+    padding: 18px 36px 15px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .icon { font-size: 26px; }
+
+  header h1 {
+    font-family: 'Lora', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  header .sub {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.4);
+    margin-top: 2px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    margin-left: auto;
+    background: rgba(74,140,63,0.28);
+    border: 1px solid rgba(109,184,96,0.45);
+    color: #a8dba0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 13px;
+    border-radius: 20px;
+  }
+
+  .split {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .panel-reading {
+    width: 48%;
+    min-width: 360px;
+    background: var(--sand);
+    overflow-y: auto;
+    padding: 32px 36px 40px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .panel-reading::-webkit-scrollbar { width: 6px; }
+  .panel-reading::-webkit-scrollbar-thumb { background: #b8ccb4; border-radius: 10px; }
+
+  .panel-label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .panel-reading h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 20px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .panel-reading p {
+    font-size: 0.945rem;
+    line-height: 1.85;
+    color: #263024;
+    margin-bottom: 16px;
+  }
+
+  .panel-reading mark {
+    background: #ffe08a;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  .panel-questions {
+    flex: 1;
+    background: #f0f4ef;
+    overflow-y: auto;
+    padding: 32px 34px 44px;
+  }
+
+  .panel-questions::-webkit-scrollbar { width: 6px; }
+  .panel-questions::-webkit-scrollbar-thumb { background: #b8ccb4; border-radius: 10px; }
+
+  .q-panel-label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .question {
+    background: #fff;
+    border: 1px solid #d5e2d2;
+    border-radius: 12px;
+    padding: 18px 20px 14px;
+    margin-bottom: 14px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .question:hover {
+    box-shadow: 0 4px 18px rgba(26,46,26,0.09);
+    border-color: #b5ceaf;
+  }
+
+  .qtext {
+    font-size: 0.905rem;
+    font-weight: 600;
+    color: var(--deep);
+    margin-bottom: 13px;
+    line-height: 1.5;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 4px; }
+
+  .options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #263024;
+    line-height: 1.45;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .options label:hover { background: #eaf2e7; border-color: #c5dcc0; }
+
+  .options input[type="radio"] {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .feedback {
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 10px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    display: none;
+    line-height: 1.4;
+  }
+  .feedback.correct { color: var(--correct); background: var(--correct-bg); display: block; }
+  .feedback.wrong   { color: var(--wrong);   background: var(--wrong-bg);   display: block; }
+  .feedback.warning { color: var(--warn);    background: var(--warn-bg);    display: block; }
+
+  .check-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--mid));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 14px rgba(26,78,26,0.35);
+  }
+
+  .check-btn:hover {
+    opacity: 0.93;
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(26,78,26,0.4);
+  }
+
+  .result {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: var(--deep);
+    padding: 18px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #d5e2d2;
+    display: none;
+  }
+
+  .result span { color: var(--accent); font-size: 1.6rem; }
+  .result .grade { font-size: 0.85rem; font-weight: 400; font-family: 'DM Sans', sans-serif; color: var(--text-muted); margin-top: 4px; display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="icon">🏭</div>
+  <div>
+    <h1>Industrialization in the Netherlands and Scandinavia</h1>
+    <div class="sub">TOEFL iBT · Practice Test 4 · Reading</div>
+  </div>
+  <div class="badge">8 Questions</div>
+</header>
+
+<div class="split">
+
+  <!-- ════ LEFT: PASSAGE ════ -->
+  <div class="panel-reading">
+    <div class="panel-label">📖 Passage</div>
+    <h2>Industrialization in the Netherlands and Scandinavia</h2>
+
+    <p>While some European countries, such as England and Germany, began to industrialize in the eighteenth century, the Netherlands and the Scandinavian countries of Denmark, Norway, and Sweden developed later. All four of these countries lagged considerably behind in the early nineteenth century. However, they industrialized rapidly in the second half of the century, especially in the last two or three decades. In view of their later start and their lack of coal—undoubtedly the main reason they were not among the early industrializers—it is important to understand the sources of their success.</p>
+
+    <p>All had small populations. At the beginning of the nineteenth century, Denmark and Norway had fewer than 1 million people, while Sweden and the Netherlands had fewer than 2.5 million inhabitants. All exhibited moderate growth rates in the course of the century (Denmark the highest and Sweden the lowest), but all more than doubled in population by 1900. Density varied greatly. The Netherlands had one of the highest population densities in Europe, whereas Norway and Sweden had the lowest. Denmark was in between but closer to the Netherlands.</p>
+
+    <p>Considering human capital as a characteristic of the population, however, all four countries were advantaged by the large percentages of their populations who could read and write. In both 1850 and 1914, the Scandinavian countries had the highest literacy rates in Europe, or in the world, and the Netherlands was well above the European average. This fact was of enormous value in helping the national economies find their niches in the evolving currents of the international economy.</p>
+
+    <p>Location was an important factor for all four countries. All had immediate access to the sea, and this had important implications for a significant international resource, fish, as well as for cheap transport, merchant marines, and the shipbuilding industry. Each took advantage of these opportunities in its own way. The people of the Netherlands, with a long tradition of fisheries and mercantile shipping, had difficulty in developing good harbors suitable for steamships; eventually they did so at Rotterdam and Amsterdam, with exceptional results for transit trade with Germany and central Europe and for the processing of overseas foodstuffs and raw materials (sugar, tobacco, chocolate, grain, and eventually oil). Denmark also had an admirable commercial history, particularly with respect to traffic through the Sound (the strait separating Denmark and Sweden). In 1857, in return for a payment of 63 million kronor from other commercial nations, Denmark <mark>abolished</mark> the Sound toll dues, the fees it had collected since 1497 for the use of the Sound. This, along with other policy shifts toward free trade, resulted in a significant increase in traffic through the Sound and in the port of Copenhagen.</p>
+
+    <p>The political institutions of the four countries posed no significant barriers to industrialization or economic growth. The nineteenth century passed relatively peacefully for these countries, with progressive democratization taking place in all of them. They were reasonably well governed, without notable corruption or grandiose state projects, although in all of them the government gave some aid to railways, and in Sweden the state built the main lines. As small countries dependent on foreign markets, they had few or low barriers to foreign trade in the main, though <mark>a protectionist movement developed in Sweden</mark>. In Denmark and Sweden agricultural reforms took place gradually from the late eighteenth century through the first half of the nineteenth, resulting in a new class of peasant landowners with a definite market orientation.</p>
+
+    <p>The key factor in the success of these countries (along with high literacy, which contributed to it) was their ability to adapt to the international division of labor determined by the early industrializers and to stake out areas of specialization in international markets for which they were especially well suited. <mark>This meant a great dependence on international commerce, which had notorious fluctuations; but it also meant high returns to those factors of production that were fortunate enough to be well placed in times of prosperity.</mark> In Sweden exports accounted for 18 percent of the national income in 1870, and in 1913, 22 percent of a much larger national income. In the early twentieth century, Denmark exported 63 percent of its agricultural production: butter, pork products, and eggs. It exported 80 percent of its butter, almost all to Great Britain, where it accounted for 40 percent of British butter imports.</p>
+  </div>
+
+  <!-- ════ RIGHT: QUESTIONS ════ -->
+  <div class="panel-questions">
+    <div class="q-panel-label">✏️ Questions</div>
+
+    <div class="question">
+      <p class="qtext">1. Paragraph 1 supports which of the following ideas about England and Germany?</p>
+      <div class="options">
+        <label><input type="radio" name="q1" value="a"> They were completely industrialized by the start of the nineteenth century.</label>
+        <label><input type="radio" name="q1" value="b"> They possessed plentiful supplies of coal.</label>
+        <label><input type="radio" name="q1" value="c"> They were overtaken economically by the Netherlands and Scandinavia during the early nineteenth century.</label>
+        <label><input type="radio" name="q1" value="d"> They succeeded for the same reasons that the Netherlands and Scandinavia did.</label>
+      </div>
+      <div class="feedback" id="r1"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">2. According to paragraphs 2 and 3, which of the following contributed significantly to the successful economic development of the Netherlands and of Scandinavia?</p>
+      <div class="options">
+        <label><input type="radio" name="q2" value="a"> The relatively small size of their populations</label>
+        <label><input type="radio" name="q2" value="b"> The rapid rate at which their populations were growing</label>
+        <label><input type="radio" name="q2" value="c"> The large amount of capital they had available for investment</label>
+        <label><input type="radio" name="q2" value="d"> The high proportion of their citizens who were educated</label>
+      </div>
+      <div class="feedback" id="r2"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">3. The word "abolished" in the passage is closest in meaning to</p>
+      <div class="options">
+        <label><input type="radio" name="q3" value="a"> ended</label>
+        <label><input type="radio" name="q3" value="b"> raised</label>
+        <label><input type="radio" name="q3" value="c"> returned</label>
+        <label><input type="radio" name="q3" value="d"> lowered</label>
+      </div>
+      <div class="feedback" id="r3"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">4. According to paragraph 4, because of their location, the Netherlands and the Scandinavian countries had all of the following advantages when they began to industrialize EXCEPT</p>
+      <div class="options">
+        <label><input type="radio" name="q4" value="a"> low-cost transportation of goods</label>
+        <label><input type="radio" name="q4" value="b"> access to fish</label>
+        <label><input type="radio" name="q4" value="c"> shipbuilding industries</label>
+        <label><input type="radio" name="q4" value="d"> military control of the seas</label>
+      </div>
+      <div class="feedback" id="r4"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">5. The author includes the information that "a protectionist movement developed in Sweden" in order to</p>
+      <div class="options">
+        <label><input type="radio" name="q5" value="a"> support the claim that the political institutions of the four countries posed no significant barriers to industrialization or economic growth</label>
+        <label><input type="radio" name="q5" value="b"> identify an exception to the general trend favoring few or low barriers to trade</label>
+        <label><input type="radio" name="q5" value="c"> explain why Sweden industrialized less quickly than the other Scandinavian countries and the Netherlands</label>
+        <label><input type="radio" name="q5" value="d"> provide evidence that agriculture reforms take place more quickly in countries that have few or low barriers to trade than in those that do not</label>
+      </div>
+      <div class="feedback" id="r5"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">6. According to paragraph 5, each of the following contributed positively to the industrialization of the Netherlands and Scandinavia EXCEPT</p>
+      <div class="options">
+        <label><input type="radio" name="q6" value="a"> a lack of obstacles to foreign trade</label>
+        <label><input type="radio" name="q6" value="b"> huge projects undertaken by the state</label>
+        <label><input type="radio" name="q6" value="c"> relatively uncorrupt government</label>
+        <label><input type="radio" name="q6" value="d"> relatively little social or political disruption</label>
+      </div>
+      <div class="feedback" id="r6"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">7. Which of the sentences below best expresses the essential information in the highlighted sentence in the passage? Incorrect choices change the meaning in important ways or leave out essential information.</p>
+      <div class="options">
+        <label><input type="radio" name="q7" value="a"> The early industrializers controlled most of the international economy, leaving these countries to stake out new areas of specialization along the margins.</label>
+        <label><input type="radio" name="q7" value="b"> Aided by their high literacy rates, these countries were able to claim areas of specialization within established international markets.</label>
+        <label><input type="radio" name="q7" value="c"> High literacy rates enabled these countries to take over international markets and adapt the international division of labor to suit their strengths.</label>
+        <label><input type="radio" name="q7" value="d"> The international division of labor established by the early industrializers was well suited to these countries, a key factor in their success.</label>
+      </div>
+      <div class="feedback" id="r7"></div>
+    </div>
+
+    <div class="question">
+      <p class="qtext">8. According to paragraph 6, a major problem with depending heavily on international markets was that they</p>
+      <div class="options">
+        <label><input type="radio" name="q8" value="a"> lacked stability</label>
+        <label><input type="radio" name="q8" value="b"> were not well suited to agricultural products</label>
+        <label><input type="radio" name="q8" value="c"> were largely controlled by the early industrializers</label>
+        <label><input type="radio" name="q8" value="d"> led to slower growth of local industries</label>
+      </div>
+      <div class="feedback" id="r8"></div>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswers()">Check Answers</button>
+    <div class="result" id="score"></div>
+  </div>
+
+</div>
+
+<script>
+// ── ANSWER KEY ── Edit the correct letter for each question
+const answers = {
+  q1: "b",
+  q2: "d",
+  q3: "a",
+  q4: "d",
+  q5: "b",
+  q6: "b",
+  q7: "b",
+  q8: "a"
+};
+
+function checkAnswers() {
+  let score = 0;
+  for (let i = 1; i <= 8; i++) {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`r${i}`);
+    fb.className = 'feedback';
+
+    if (!selected) {
+      fb.textContent = '⚠️ No answer selected';
+      fb.classList.add('warning');
+    } else if (selected.value === answers[`q${i}`]) {
+      fb.textContent = '✅ Correct!';
+      fb.classList.add('correct');
+      score++;
+    } else {
+      const correctEl = document.querySelector(`input[name="q${i}"][value="${answers[`q${i}`]}"]`);
+      const correctText = correctEl ? correctEl.parentElement.textContent.trim() : '';
+      fb.textContent = `❌ Incorrect — Correct answer: ${correctText}`;
+      fb.classList.add('wrong');
+    }
+  }
+
+  const pct = Math.round((score / 8) * 100);
+  const grade = pct >= 88 ? 'Excellent work!' : pct >= 63 ? 'Good effort, keep practicing.' : "Keep studying — you'll get there!";
+  const scoreEl = document.getElementById('score');
+  scoreEl.style.display = 'block';
+  scoreEl.innerHTML = `<span>${score} / 8</span> &nbsp;(${pct}%)<br><span class="grade">${grade}</span>`;
+  scoreEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
